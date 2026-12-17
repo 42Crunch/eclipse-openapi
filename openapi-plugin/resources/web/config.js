@@ -4,8 +4,8 @@ import { c as ce, h as le, l as ue, t as d } from "./platform-api.vCfjM7pj.js";
 import { a as f, c as de, l as p, o as fe } from "./index.esm.BTfY3KsF.js";
 import { n as m } from "./Select.Brxu2tMx.js";
 import { n as h, t as g } from "./Banner.CHX-WOk6.js";
-import { _ as pe, a as me, b as _, c as he, d as ge, f as _e, g as ve, h as ye, i as be, l as xe, m as Se, n as Ce, p as we, r as Te, s as Ee, u as De, v as Oe, y as v } from "./slice.DxJ7a1u-.js";
-import { a as ke, i as Ae, n as je, o as Me, r as Ne, s as Pe, t as Fe } from "./listener.DcDfArA_.js";
+import { _ as pe, a as me, b as _, c as he, d as ge, f as _e, g as ve, h as ye, i as be, l as xe, m as Se, n as Ce, p as we, r as Te, s as Ee, u as De, v as Oe, y as v } from "./slice.ChFQ4GOG.js";
+import { a as ke, i as Ae, n as je, o as Me, r as Ne, s as Pe, t as Fe } from "./listener.CwDNo_Cn.js";
 import { t as Ie } from "./ProgressButton.C7qCjPbJ.js";
 import { n as Le, t as Re } from "./dist.Brt3vwZ_.js";
 import { t as ze } from "./SearchSidebar.DT4o8uWj.js";
@@ -424,8 +424,43 @@ function yt() {
 	};
 }
 //#endregion
+//#region src/components/Checkbox.tsx
+function H({ name: e, label: t }) {
+	let n = (0, E.useId)(), { field: r } = f({ name: e });
+	return /* @__PURE__ */ (0, D.jsxs)(bt, { children: [/* @__PURE__ */ (0, D.jsx)(xt, {
+		checked: r.value,
+		onCheckedChange: (e) => r.onChange(e),
+		id: n,
+		children: /* @__PURE__ */ (0, D.jsx)(St, { children: /* @__PURE__ */ (0, D.jsx)(s, {}) })
+	}), /* @__PURE__ */ (0, D.jsx)("label", {
+		htmlFor: n,
+		children: t
+	})] });
+}
+var bt = t.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+`, xt = t(Re)`
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(${c.checkboxBackground});
+  border-radius: 4px;
+  border-color: var(${c.checkboxBorder});
+  border-width: 1px;
+  border-style: solid;
+`, St = t(Le)`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  fill: var(${c.checkboxForeground});
+`;
+//#endregion
 //#region src/app/config/CliVersionBanner.tsx
-function bt({ result: e }) {
+function Ct({ result: e }) {
 	return e === void 0 ? null : e.success ? /* @__PURE__ */ (0, D.jsx)(g, { message: e.version }) : /* @__PURE__ */ (0, D.jsx)(h, {
 		message: "Failed",
 		children: e.message
@@ -433,16 +468,23 @@ function bt({ result: e }) {
 }
 //#endregion
 //#region src/app/config/screen/runtime-binary.tsx
-function xt() {
+function wt() {
 	let e = v(), { waitingForCliTest: t, cliTestResult: n, waitingForCliDownload: r, cliDownloadPercent: i, cliDownloadError: a, data: { cli: o } } = _((e) => e.config);
 	return /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [/* @__PURE__ */ (0, D.jsx)(M, { children: "Configuration for 42Crunch Binary runtime" }), /* @__PURE__ */ (0, D.jsxs)(A, { children: [
-		/* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [/* @__PURE__ */ (0, D.jsx)(S, {
-			label: "Download URL",
-			name: "repository"
-		}), /* @__PURE__ */ (0, D.jsx)(S, {
-			label: "Custom binary location (optional, uses default directory if empty)",
-			name: "cliDirectoryOverride"
-		})] }),
+		/* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [
+			/* @__PURE__ */ (0, D.jsx)(S, {
+				label: "Download URL",
+				name: "repository"
+			}),
+			/* @__PURE__ */ (0, D.jsx)(S, {
+				label: "Custom binary location (optional, uses default directory if empty)",
+				name: "cliDirectoryOverride"
+			}),
+			/* @__PURE__ */ (0, D.jsx)(H, {
+				name: "disableArrayMaxLimit",
+				label: "Switch off the limit for the number of items in sample arrays when creating a scan configuration"
+			})
+		] }),
 		(!o.found || n?.success === !1 || r) && /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [/* @__PURE__ */ (0, D.jsxs)(j, { children: [/* @__PURE__ */ (0, D.jsx)(O, {
 			label: "Download",
 			waiting: r,
@@ -457,21 +499,22 @@ function xt() {
 			onClick: (t) => {
 				e(ye()), t.preventDefault(), t.stopPropagation();
 			}
-		}), /* @__PURE__ */ (0, D.jsx)(bt, { result: n })] })] })
+		}), /* @__PURE__ */ (0, D.jsx)(Ct, { result: n })] })] })
 	] })] });
 }
-var H = {
+var U = {
 	id: "runtime-binary",
 	label: "42Crunch Binary",
 	schema: T({
 		repository: y().url(),
-		cliDirectoryOverride: Ve([x(""), y().regex(/^(\/.+|[A-Za-z]:\\.+)$/, { message: "Must be an absolute path (e.g. /home/username/42crunch-cli or C:\\Users\\username\\42crunch-cli)" })])
+		cliDirectoryOverride: Ve([x(""), y().regex(/^(\/.+|[A-Za-z]:\\.+)$/, { message: "Must be an absolute path (e.g. /home/username/42crunch-cli or C:\\Users\\username\\42crunch-cli)" })]),
+		disableArrayMaxLimit: w()
 	}),
-	form: xt
+	form: wt
 };
 //#endregion
 //#region src/app/config/screen/runtime-scand-manager.tsx
-function St() {
+function Tt() {
 	let e = v(), { scandManagerConnectionTestResult: t, waitingForScandManagerConnectionTest: n } = _((e) => e.config), r = p({ name: "scandManager.auth" });
 	return /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [/* @__PURE__ */ (0, D.jsx)(M, { children: "Configuration for Scand Manager runtime" }), /* @__PURE__ */ (0, D.jsx)(A, { children: /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [
 		/* @__PURE__ */ (0, D.jsx)(S, {
@@ -530,7 +573,7 @@ function St() {
 		}), /* @__PURE__ */ (0, D.jsx)(k, { result: t })] })
 	] }) })] });
 }
-var U = {
+var W = {
 	id: "runtime-scand-manager",
 	label: "Scand Manager",
 	schema: T({ scandManager: T({
@@ -540,43 +583,8 @@ var U = {
 		httpProxyApi: y().url().optional().or(x("")),
 		httpsProxyApi: y().url().optional().or(x(""))
 	}).catchall(C()) }),
-	form: St
+	form: Tt
 };
-//#endregion
-//#region src/components/Checkbox.tsx
-function W({ name: e, label: t }) {
-	let n = (0, E.useId)(), { field: r } = f({ name: e });
-	return /* @__PURE__ */ (0, D.jsxs)(Ct, { children: [/* @__PURE__ */ (0, D.jsx)(wt, {
-		checked: r.value,
-		onCheckedChange: (e) => r.onChange(e),
-		id: n,
-		children: /* @__PURE__ */ (0, D.jsx)(Tt, { children: /* @__PURE__ */ (0, D.jsx)(s, {}) })
-	}), /* @__PURE__ */ (0, D.jsx)("label", {
-		htmlFor: n,
-		children: t
-	})] });
-}
-var Ct = t.div`
-  display: flex;
-  gap: 8px;
-  align-items: center;
-`, wt = t(Re)`
-  width: 20px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(${c.checkboxBackground});
-  border-radius: 4px;
-  border-color: var(${c.checkboxBorder});
-  border-width: 1px;
-  border-style: solid;
-`, Tt = t(Le)`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  fill: var(${c.checkboxForeground});
-`;
 //#endregion
 //#region src/app/config/screen/runtime-docker.tsx
 function Et() {
@@ -585,11 +593,11 @@ function Et() {
 			label: "Docker image for 'scand-agent'",
 			name: "scanImage"
 		}),
-		/* @__PURE__ */ (0, D.jsx)(W, {
+		/* @__PURE__ */ (0, D.jsx)(H, {
 			name: "docker.replaceLocalhost",
 			label: "Replace \"localhost\" hostname with \"host.docker.internal\" (Windows and Mac only)"
 		}),
-		/* @__PURE__ */ (0, D.jsx)(W, {
+		/* @__PURE__ */ (0, D.jsx)(H, {
 			name: "docker.useHostNetwork",
 			label: "Use \"host\" network (Linux only)"
 		})
@@ -808,15 +816,15 @@ var Mt = t.div``, Nt = t.div`
 //#region src/app/config/screen/internal-settings.tsx
 function Vt() {
 	return /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [/* @__PURE__ */ (0, D.jsx)(M, { children: "Internal settings" }), /* @__PURE__ */ (0, D.jsxs)(A, { children: [
-		/* @__PURE__ */ (0, D.jsx)(W, {
+		/* @__PURE__ */ (0, D.jsx)(H, {
 			label: "Use development endpoints",
 			name: "internalUseDevEndpoints"
 		}),
-		/* @__PURE__ */ (0, D.jsx)(W, {
+		/* @__PURE__ */ (0, D.jsx)(H, {
 			label: "Disable log redaction",
 			name: "internalDisableLogRedaction"
 		}),
-		/* @__PURE__ */ (0, D.jsx)(W, {
+		/* @__PURE__ */ (0, D.jsx)(H, {
 			label: "Register 42Crunch MCP server",
 			name: "internalRegisterMcp"
 		}),
@@ -868,8 +876,8 @@ function Wt() {
 			id: "runtime",
 			title: "Runtimes",
 			items: [
-				H,
-				o(U),
+				U,
+				o(W),
 				o(G)
 			]
 		},
@@ -891,8 +899,8 @@ function Wt() {
 		[q.id]: q,
 		[a.id]: a,
 		[i.id]: i,
-		[H.id]: H,
 		[U.id]: U,
+		[W.id]: W,
 		[G.id]: G,
 		[Z.id]: Z,
 		[Q.id]: Q
